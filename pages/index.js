@@ -1,8 +1,13 @@
+import FeaturedPosts from '@/components/Home/FeaturedPosts'
+import Hero from '@/components/Home/Hero'
 import React from 'react'
 
 function HomePage() {
   return (
-    <div>HomePage</div>
+    <>
+    <Hero />
+    <FeaturedPosts />
+    </>
   )
 }
 
