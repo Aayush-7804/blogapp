@@ -1,9 +1,13 @@
 import React from 'react';
 import classes from './FeaturedPosts.module.css';
+import PostGrid from '../Posts/Post-Grid';
 
-function FeaturedPosts() {
+function FeaturedPosts(props) {
   return (
-    <div>FeaturedPosts</div>
+    <section className={classes.latest}>
+      <h2>Featured Posts</h2>
+      <PostGrid posts={props.posts} />
+    </section>
   )
 }
 
