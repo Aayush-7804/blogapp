@@ -3,29 +3,21 @@ import classes from "./Post-Content.module.css";
 import PostHeader from "./Post-Header";
 import ReactMarkDown from "react-markdown";
 import Image from "next/image";
+import { Prism } from "react-syntax-highlighter";
+import { coldarkDark as Style } from "react-syntax-highlighter/dist/cjs/styles/prism";
 
 function PostContent(props) {
   const { post } = props;
   const imagePath = `/images/posts/${post.slug}/${post.image}`;
 
   const customRenderers = {
-    img: (image) => {
-      return (
-        <Image
-          src={`/images/posts/${post.slug}/${image.src}`}
-          alt={image.alt}
-          width={600}
-          height={300}
-        />
-      );
-    },
     p: ({ node, children }) => {
       if (
         node.children &&
         node.children[0] &&
-        (node.children[0].tagName === "img")
+        node.children[0].tagName === "img"
       ) {
-        const {properties} = node.children[0];
+        const { properties } = node.children[0];
         return (
           <div className={classes.image}>
             <Image
@@ -38,6 +30,14 @@ function PostContent(props) {
         );
       }
       return <p>{children}</p>;
+    },
+    code: ({ className, children }) => {
+      const language = className ? className.replace("language-", "") : "";
+      return (
+        <Prism style={Style} language={language}>
+          {children}
+        </Prism>
+      );
     },
   };
   return (
