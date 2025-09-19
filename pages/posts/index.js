@@ -1,34 +1,21 @@
 import AllPost from '@/components/Posts/All-Post'
+import { getAllPost } from '@/lib/posts-util'
 import React from 'react'
 
-const DUMMY = [
-  {
-    title: "Getting Start",
-    image: "getting-started-nextjs.png",
-    excerpt: "NextJs is react framework for production",
-    date: "6584-02-24",
-    slug: "getting-start-1",
-  },
-  {
-    title: "Getting Start",
-    image: "getting-started-nextjs.png",
-    excerpt: "NextJs is react framework for production",
-    date: "6584-02-24",
-    slug: "getting-start-2",
-  },
-  {
-    title: "Getting Start",
-    image: "getting-started-nextjs.png",
-    excerpt: "NextJs is react framework for production",
-    date: "6584-02-24",
-    slug: "getting-start-3",
-  },
-];
-
-function AllPostPage() {
+function AllPostPage(props) {
   return (
-    <AllPost posts={DUMMY} />
+    <AllPost posts={props.posts} />
   )
 }
 
 export default AllPostPage
+
+export async function getStaticProps(context) {
+  const allPosts = getAllPost()
+  return {
+    props: {
+      posts: allPosts
+    },
+    revalidate: 10
+  };
+}
