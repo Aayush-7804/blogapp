@@ -1,8 +1,9 @@
+import PostContent from '@/components/Posts/Post-Detail/Post-Content'
 import React from 'react'
 
 function PostDetailPage() {
   return (
-    <div>PostDetailPage</div>
+    <PostContent />
   )
 }
 
