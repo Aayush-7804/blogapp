@@ -1,10 +1,17 @@
-import ContactForm from '@/components/Contact/Contact-Form'
-import React from 'react'
+import ContactForm from "@/components/Contact/Contact-Form";
+import Head from "next/head";
+import React from "react";
 
 function ContactPage() {
   return (
-    <ContactForm />
-  )
+    <>
+      <Head>
+        <title>Contact me</title>
+        <meta name="description" content="Send me your thoughts" />
+      </Head>
+      <ContactForm />
+    </>
+  );
 }
 
-export default ContactPage
+export default ContactPage;
