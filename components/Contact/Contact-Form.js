@@ -1,25 +1,82 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import classes from "./Contact-Form.module.css";
+import Notification from "../ui/notification";
+
+async function sendContactData(contactDetails) {
+  const response = await fetch("/api/contact", {
+    method: "POST",
+    body: JSON.stringify(contactDetails),
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.message || "Something want wrong.");
+  }
+}
 
 function ContactForm() {
   const [userName, setUserName] = useState("");
   const [userEmail, setUserEmail] = useState("");
   const [userMessage, setUserMessage] = useState("");
+  const [requestStatus, setRequestStatus] = useState(null);
+  const [requestError, setRequestError] = useState(null);
 
-  function formHandler(event) {
+  useEffect(() => {
+    if (requestStatus === "success" || requestStatus === "error") {
+      const timer = setTimeout(() => {
+        setRequestStatus(null);
+        setRequestError(null);
+      }, 3000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [requestStatus]);
+
+  async function formHandler(event) {
     event.preventDefault();
 
-    fetch("/api/contact", {
-      method: "POST",
-      body: JSON.stringify({
+    setRequestStatus("pending");
+
+    try {
+      await sendContactData({
         email: userEmail,
         name: userName,
         message: userMessage,
-      }),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
+      });
+      setRequestStatus("success");
+      setUserEmail('')
+      setUserName('')
+      setUserMessage('')
+    } catch (error) {
+      setRequestError(error.message);
+      setRequestStatus("error");
+    }
+  }
+
+  let notificationData;
+
+  if (requestStatus === "pending") {
+    notificationData = {
+      title: "Sending message...",
+      status: "pending",
+      message: "Your message is on its way!",
+    };
+  }
+  if (requestStatus === "success") {
+    notificationData = {
+      title: "Success",
+      status: "success",
+      message: "Your message is sended!",
+    };
+  }
+  if (requestStatus === "error") {
+    notificationData = {
+      title: "Error",
+      status: "error",
+      message: requestError,
+    };
   }
 
   return (
@@ -61,6 +118,13 @@ function ContactForm() {
           <button>Send Message</button>
         </div>
       </form>
+      {notificationData && (
+        <Notification
+          title={notificationData.title}
+          status={notificationData.status}
+          message={notificationData.message}
+        />
+      )}
     </section>
   );
 }
