@@ -1,6 +1,6 @@
-import React from 'react';
-import classes from './FeaturedPosts.module.css';
-import PostGrid from '../Posts/Post-Grid';
+import React from "react";
+import classes from "./FeaturedPosts.module.css";
+import PostGrid from "../Posts/Post-Grid";
 
 function FeaturedPosts(props) {
   return (
@@ -8,7 +8,7 @@ function FeaturedPosts(props) {
       <h2>Featured Posts</h2>
       <PostGrid posts={props.posts} />
     </section>
-  )
+  );
 }
 
-export default FeaturedPosts
+export default FeaturedPosts;

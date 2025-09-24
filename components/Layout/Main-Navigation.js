@@ -1,7 +1,7 @@
 import React from "react";
 import Logo from "./Logo";
 import Link from "next/link";
-import classes from './Main-Navigation.module.css';
+import classes from "./Main-Navigation.module.css";
 
 function MainNavigation() {
   return (

@@ -26,9 +26,7 @@ export default async function handler(req, res) {
     let client;
 
     try {
-      client = await MongoClient.connect(
-        process.env.MONGODB_API
-      );
+      client = await MongoClient.connect(process.env.MONGODB_API);
     } catch (error) {
       res.status(500).json({ message: "connection Failed." });
       return;

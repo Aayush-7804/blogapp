@@ -46,9 +46,9 @@ function ContactForm() {
         message: userMessage,
       });
       setRequestStatus("success");
-      setUserEmail('')
-      setUserName('')
-      setUserMessage('')
+      setUserEmail("");
+      setUserName("");
+      setUserMessage("");
     } catch (error) {
       setRequestError(error.message);
       setRequestStatus("error");

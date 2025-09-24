@@ -2,7 +2,6 @@ import React from "react";
 import classes from "./All-Post.module.css";
 import PostGrid from "./Post-Grid";
 
-
 function AllPost(props) {
   return (
     <section className={classes.posts}>
