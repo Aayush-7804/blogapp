@@ -1,8 +1,9 @@
+import ContactForm from '@/components/Contact/Contact-Form'
 import React from 'react'
 
 function ContactPage() {
   return (
-    <div>ContactPage</div>
+    <ContactForm />
   )
 }
 
