@@ -3,8 +3,13 @@ import classes from "./Post-Content.module.css";
 import PostHeader from "./Post-Header";
 import ReactMarkDown from "react-markdown";
 import Image from "next/image";
-import { Prism } from "react-syntax-highlighter";
-import { coldarkDark as Style } from "react-syntax-highlighter/dist/cjs/styles/prism";
+import { PrismLight } from "react-syntax-highlighter";
+import atomDark from "react-syntax-highlighter/dist/cjs/styles/prism/atom-dark";
+import js from 'react-syntax-highlighter/dist/cjs/languages/prism/javascript'
+import css from 'react-syntax-highlighter/dist/cjs/languages/prism/css'
+
+PrismLight.registerLanguage('js', js);
+PrismLight.registerLanguage('js', css);
 
 function PostContent(props) {
   const { post } = props;
@@ -34,9 +39,9 @@ function PostContent(props) {
     code: ({ className, children }) => {
       const language = className ? className.replace("language-", "") : "";
       return (
-        <Prism style={Style} language={language}>
+        <PrismLight style={atomDark} language={language}>
           {children}
-        </Prism>
+        </PrismLight>
       );
     },
   };
